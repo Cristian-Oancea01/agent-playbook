@@ -2,7 +2,6 @@
 name: always-plan
 description: Mandatory planning rule that requires a short implementation plan before non-trivial work
 license: MIT
-compatibility: opencode
 ---
 
 ## Rule

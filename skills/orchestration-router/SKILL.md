@@ -2,7 +2,6 @@
 name: orchestration-router
 description: Mandatory routing skill that decides whether to use no orchestration, small, medium, or enterprise orchestration
 license: MIT
-compatibility: opencode
 ---
 
 ## Rule

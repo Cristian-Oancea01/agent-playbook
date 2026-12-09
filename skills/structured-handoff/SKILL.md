@@ -2,7 +2,6 @@
 name: structured-handoff
 description: Use JSON or graph-style prompt structure only for complex handoffs, orchestration, and high-constraint tasks
 license: MIT
-compatibility: opencode
 ---
 
 ## Goal

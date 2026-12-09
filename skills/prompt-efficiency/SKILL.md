@@ -2,7 +2,6 @@
 name: prompt-efficiency
 description: Prompt and context shaping rules that improve result quality while reducing token and cache usage
 license: MIT
-compatibility: opencode
 ---
 
 ## Goal

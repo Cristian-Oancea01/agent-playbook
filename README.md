@@ -1,10 +1,10 @@
 # ai-skills
 
-Reusable OpenCode skills for planning, implementation, orchestration, review, and efficient execution.
+Reusable, tool-agnostic AI agent skills for planning, implementation, orchestration, review, and efficient execution.
 
 ## What this repo is for
 
-Each skill lives in `skills/<name>/SKILL.md` and is meant to be loaded into an OpenCode session as focused behavior.
+Each skill lives in `skills/<name>/SKILL.md` and is meant to be loaded into any AI coding agent session as focused behavior.
 
 The repo emphasizes:
 - small correct changes
@@ -24,7 +24,7 @@ The repo emphasizes:
 | `enterprise-agent-orchestration` | Heavyweight orchestration for enterprise-scale work |
 | `frontend-ui-guide` | Reuse-first frontend implementation guidance |
 | `implementation-review` | Findings-first review workflow |
-| `personal-assistant-lite` | Lightweight web-to-Obsidian assistant workflow |
+| `personal-assistant-lite` | Lightweight web-to-Markdown notes assistant workflow |
 | `orchestration-router` | Decide whether to use no orchestration, small, medium, or enterprise orchestration |
 | `project-bootstrap` | Read `AGENTS.md` first or create it if missing |
 | `prompt-efficiency` | Tighten prompts and context to reduce token and cache usage |
@@ -68,61 +68,51 @@ Use `structured-handoff` only when explicit JSON or graph structure will make a 
 
 ```text
 ai-skills/
-├── AGENTS.md
-├── README.md
-└── skills/
-    ├── agent-orchestration/
-    ├── always-plan/
-    ├── coding-standards/
-    ├── cost-optimized-defaults/
-    ├── coverage-increase/
-    ├── enterprise-agent-orchestration/
-    ├── frontend-ui-guide/
-    ├── implementation-review/
-    ├── personal-assistant-lite/
-    ├── orchestration-router/
-    ├── project-bootstrap/
-    ├── prompt-efficiency/
-    ├── research-agent/
-    ├── session-efficiency/
-    ├── small-task-orchestration/
-    └── structured-handoff/
+â”œâ”€â”€ AGENTS.md
+â”œâ”€â”€ README.md
+â””â”€â”€ skills/
+    â”œâ”€â”€ agent-orchestration/
+    â”œâ”€â”€ always-plan/
+    â”œâ”€â”€ coding-standards/
+    â”œâ”€â”€ cost-optimized-defaults/
+    â”œâ”€â”€ coverage-increase/
+    â”œâ”€â”€ enterprise-agent-orchestration/
+    â”œâ”€â”€ frontend-ui-guide/
+    â”œâ”€â”€ implementation-review/
+    â”œâ”€â”€ personal-assistant-lite/
+    â”œâ”€â”€ orchestration-router/
+    â”œâ”€â”€ project-bootstrap/
+    â”œâ”€â”€ prompt-efficiency/
+    â”œâ”€â”€ research-agent/
+    â”œâ”€â”€ session-efficiency/
+    â”œâ”€â”€ small-task-orchestration/
+    â””â”€â”€ structured-handoff/
 ```
 
 ## Install
 
-Clone into the OpenCode global skills directory.
+Clone the repo and point your agent at `skills/*/SKILL.md`. Each skill is plain Markdown with a small front-matter header (`name`, `description`), so it works with any agent that supports skill files, custom instructions, or rules.
 
 ```bash
-# macOS / Linux
-git clone https://github.com/Cristian-Oancea01/ai-skills.git ~/.config/opencode/skills
-
-# Windows
-git clone https://github.com/Cristian-Oancea01/ai-skills.git %APPDATA%\opencode\skills
+git clone https://github.com/Cristian-Oancea01/ai-skills.git
 ```
-
-OpenCode discovers skills from `skills/*/SKILL.md`.
 
 ## Usage
 
-Load a skill manually:
-
-```text
-/skill coding-standards
-```
+Load a skill through your agent's skill or rules mechanism, or paste its `SKILL.md` into the session.
 
 Reference them from `AGENTS.md`:
 
 ```md
-- `project-bootstrap` — read `AGENTS.md` first
-- `always-plan` — make a short plan before non-trivial work
-- `orchestration-router` — choose no orchestration, small, medium, or enterprise
-- `coding-standards` — keep code changes minimal and verified
-- `cost-optimized-defaults` — load prompt and session efficiency together
-- `personal-assistant-lite` — execute web-to-Obsidian assistant workflows
-- `prompt-efficiency` — reduce token and cache usage through tighter prompts
-- `session-efficiency` — keep useful context and drop stale context cheaply
-- `structured-handoff` — use structured prompts only when plain language is not enough
+- `project-bootstrap` â€” read `AGENTS.md` first
+- `always-plan` â€” make a short plan before non-trivial work
+- `orchestration-router` â€” choose no orchestration, small, medium, or enterprise
+- `coding-standards` â€” keep code changes minimal and verified
+- `cost-optimized-defaults` â€” load prompt and session efficiency together
+- `personal-assistant-lite` â€” execute web-to-Markdown assistant workflows
+- `prompt-efficiency` â€” reduce token and cache usage through tighter prompts
+- `session-efficiency` â€” keep useful context and drop stale context cheaply
+- `structured-handoff` â€” use structured prompts only when plain language is not enough
 ```
 
 ## Maintenance

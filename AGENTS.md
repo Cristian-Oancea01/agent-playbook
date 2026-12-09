@@ -1,4 +1,4 @@
-# AGENTS.md — Project Reference for AI Agents
+# AGENTS.md â€” Project Reference for AI Agents
 
 Read this file first before exploring any other file in this repo.
 It documents the repository structure, skill inventory, and maintenance rules.
@@ -8,7 +8,7 @@ Update this file whenever the repo structure or skill set changes.
 
 ## Project Overview
 
-`ai-skills` is a repository of reusable global OpenCode skills.
+`ai-skills` is a repository of reusable, tool-agnostic AI agent skills.
 Each skill lives in `skills/<name>/SKILL.md` and is designed to be loaded into sessions as focused guidance.
 
 ---
@@ -17,52 +17,52 @@ Each skill lives in `skills/<name>/SKILL.md` and is designed to be loaded into s
 
 ```
 ai-skills/
-├── .github/
-│   └── workflows/
-│       ├── README.md              # Notes for GitHub workflow usage
-│       └── opencode.yml           # GitHub Action entrypoint for OpenCode
-├── skills/
-│   ├── agent-orchestration/
-│   │   └── SKILL.md               # Medium orchestration for larger multi-step work
-│   ├── always-plan/
-│   │   └── SKILL.md               # Planning-first rule before non-trivial implementation
-│   ├── coding-standards/
-│   │   └── SKILL.md               # Minimal coding, testing, and commit hygiene rules
-│   ├── cost-optimized-defaults/
-│   │   └── SKILL.md               # Convenience bundle for prompt and session efficiency
-│   ├── coverage-increase/
-│   │   └── SKILL.md               # Minimal-risk workflow for improving automated test coverage
-│   ├── enterprise-agent-orchestration/
-│   │   └── SKILL.md               # Heavyweight orchestration for enterprise-scale work
-│   ├── frontend-ui-guide/
-│   │   └── SKILL.md               # Reuse-first frontend UI composition and review guidance
-│   ├── implementation-review/
-│   │   └── SKILL.md               # Findings-first review workflow for completed implementations
-│   ├── personal-assistant-lite/
-│   │   └── SKILL.md               # Lightweight web-to-Obsidian assistant workflow
-│   ├── orchestration-router/
-│   │   └── SKILL.md               # Decides whether to use orchestration and which mode
-│   ├── prompt-efficiency/
-│   │   └── SKILL.md               # Prompt and context shaping for lower token and cache usage
-│   ├── project-bootstrap/
-│   │   └── SKILL.md               # AGENTS.md-first workflow for projects
-│   ├── research-agent/
-│   │   ├── SKILL.md               # Evidence-first workflow for market and opportunity research
-│   │   ├── examples/
-│   │   │   └── example-opportunity-report.md
-│   │   └── templates/
-│   │       ├── opportunity-report.md
-│   │       ├── research-brief.md
-│   │       └── source-log.md
-│   ├── session-efficiency/
-│   │   └── SKILL.md               # Session continuation, compaction, and agent-spawning efficiency rules
-│   ├── structured-handoff/
-│   │   └── SKILL.md               # Selective JSON or graph-style handoff for complex coordination tasks
-│   └── small-task-orchestration/
-│       └── SKILL.md               # Lightweight orchestration for small tasks and scripts
-├── AGENTS.md                      # This file
-├── LICENSE
-└── README.md                      # Repo overview and usage
+â”œâ”€â”€ .github/
+â”‚   â””â”€â”€ workflows/
+â”‚       â”œâ”€â”€ README.md              # Notes for GitHub workflow usage
+â”‚       â””â”€â”€ opencode.yml           # GitHub Action entrypoint for OpenCode
+â”œâ”€â”€ skills/
+â”‚   â”œâ”€â”€ agent-orchestration/
+â”‚   â”‚   â””â”€â”€ SKILL.md               # Medium orchestration for larger multi-step work
+â”‚   â”œâ”€â”€ always-plan/
+â”‚   â”‚   â””â”€â”€ SKILL.md               # Planning-first rule before non-trivial implementation
+â”‚   â”œâ”€â”€ coding-standards/
+â”‚   â”‚   â””â”€â”€ SKILL.md               # Minimal coding, testing, and commit hygiene rules
+â”‚   â”œâ”€â”€ cost-optimized-defaults/
+â”‚   â”‚   â””â”€â”€ SKILL.md               # Convenience bundle for prompt and session efficiency
+â”‚   â”œâ”€â”€ coverage-increase/
+â”‚   â”‚   â””â”€â”€ SKILL.md               # Minimal-risk workflow for improving automated test coverage
+â”‚   â”œâ”€â”€ enterprise-agent-orchestration/
+â”‚   â”‚   â””â”€â”€ SKILL.md               # Heavyweight orchestration for enterprise-scale work
+â”‚   â”œâ”€â”€ frontend-ui-guide/
+â”‚   â”‚   â””â”€â”€ SKILL.md               # Reuse-first frontend UI composition and review guidance
+â”‚   â”œâ”€â”€ implementation-review/
+â”‚   â”‚   â””â”€â”€ SKILL.md               # Findings-first review workflow for completed implementations
+â”‚   â”œâ”€â”€ personal-assistant-lite/
+â”‚   â”‚   â””â”€â”€ SKILL.md               # Lightweight web-to-Markdown notes assistant workflow
+â”‚   â”œâ”€â”€ orchestration-router/
+â”‚   â”‚   â””â”€â”€ SKILL.md               # Decides whether to use orchestration and which mode
+â”‚   â”œâ”€â”€ prompt-efficiency/
+â”‚   â”‚   â””â”€â”€ SKILL.md               # Prompt and context shaping for lower token and cache usage
+â”‚   â”œâ”€â”€ project-bootstrap/
+â”‚   â”‚   â””â”€â”€ SKILL.md               # AGENTS.md-first workflow for projects
+â”‚   â”œâ”€â”€ research-agent/
+â”‚   â”‚   â”œâ”€â”€ SKILL.md               # Evidence-first workflow for market and opportunity research
+â”‚   â”‚   â”œâ”€â”€ examples/
+â”‚   â”‚   â”‚   â””â”€â”€ example-opportunity-report.md
+â”‚   â”‚   â””â”€â”€ templates/
+â”‚   â”‚       â”œâ”€â”€ opportunity-report.md
+â”‚   â”‚       â”œâ”€â”€ research-brief.md
+â”‚   â”‚       â””â”€â”€ source-log.md
+â”‚   â”œâ”€â”€ session-efficiency/
+â”‚   â”‚   â””â”€â”€ SKILL.md               # Session continuation, compaction, and agent-spawning efficiency rules
+â”‚   â”œâ”€â”€ structured-handoff/
+â”‚   â”‚   â””â”€â”€ SKILL.md               # Selective JSON or graph-style handoff for complex coordination tasks
+â”‚   â””â”€â”€ small-task-orchestration/
+â”‚       â””â”€â”€ SKILL.md               # Lightweight orchestration for small tasks and scripts
+â”œâ”€â”€ AGENTS.md                      # This file
+â”œâ”€â”€ LICENSE
+â””â”€â”€ README.md                      # Repo overview and usage
 ```
 
 ---
@@ -78,7 +78,7 @@ ai-skills/
 | `enterprise-agent-orchestration` | `skills/enterprise-agent-orchestration/SKILL.md` | Heavyweight orchestration for enterprise-scale work with explicit role and state boundaries |
 | `frontend-ui-guide` | `skills/frontend-ui-guide/SKILL.md` | Prefer existing frontend components, tokens, and patterns before creating new UI |
 | `implementation-review` | `skills/implementation-review/SKILL.md` | Findings-first review of completed implementations, focused on correctness and regressions |
-| `personal-assistant-lite` | `skills/personal-assistant-lite/SKILL.md` | Lightweight workflow for web research/extraction and Obsidian-ready outputs |
+| `personal-assistant-lite` | `skills/personal-assistant-lite/SKILL.md` | Lightweight workflow for web research/extraction and note-ready Markdown outputs |
 | `orchestration-router` | `skills/orchestration-router/SKILL.md` | Decide whether to use no orchestration, small, medium, or enterprise orchestration |
 | `prompt-efficiency` | `skills/prompt-efficiency/SKILL.md` | Reduce token and cache usage by tightening prompts, context, and tool instructions |
 | `project-bootstrap` | `skills/project-bootstrap/SKILL.md` | Require `AGENTS.md` lookup first for project work |
@@ -103,7 +103,7 @@ ai-skills/
 ## Model Neutrality
 
 - Skills must not reference specific models, providers, or model-routing behavior.
-- Skills must remain usable in default OpenCode setups without plugins.
+- Skills must remain tool-agnostic: no references to a specific agent, IDE, app, or plugin.
 
 ---
 

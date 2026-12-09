@@ -2,7 +2,6 @@
 name: coverage-increase
 description: Structured workflow for raising test coverage with minimal-risk test changes that match existing project conventions
 license: MIT
-compatibility: opencode
 ---
 
 ## When to use

@@ -2,7 +2,6 @@
 name: enterprise-agent-orchestration
 description: Heavyweight DAG orchestration for enterprise-scale projects with explicit specialist roles, state ownership, and remediation cycles
 license: MIT
-compatibility: opencode
 ---
 
 ## When to use
@@ -102,7 +101,7 @@ All agents read from and write to a shared state object. No agent may mutate a k
 
 ## 3. Subagent Registry
 
-### Agent 1 — Requirement_Analyst
+### Agent 1 â€” Requirement_Analyst
 
 | Attribute | Definition |
 |---|---|
@@ -114,7 +113,7 @@ All agents read from and write to a shared state object. No agent may mutate a k
 
 ---
 
-### Agent 2 — Codebase_Explorer
+### Agent 2 â€” Codebase_Explorer
 
 | Attribute | Definition |
 |---|---|
@@ -126,7 +125,7 @@ All agents read from and write to a shared state object. No agent may mutate a k
 
 ---
 
-### Agent 3 — Solution_Architect
+### Agent 3 â€” Solution_Architect
 
 | Attribute | Definition |
 |---|---|
@@ -138,7 +137,7 @@ All agents read from and write to a shared state object. No agent may mutate a k
 
 ---
 
-### Agent 4 — Code_Implementer
+### Agent 4 â€” Code_Implementer
 
 | Attribute | Definition |
 |---|---|
@@ -150,7 +149,7 @@ All agents read from and write to a shared state object. No agent may mutate a k
 
 ---
 
-### Agent 5 — Test_Engineer
+### Agent 5 â€” Test_Engineer
 
 | Attribute | Definition |
 |---|---|
@@ -158,11 +157,11 @@ All agents read from and write to a shared state object. No agent may mutate a k
 | **Input** | `{ "requirements": [], "implementation": {}, "codebase_context": {}, "session_id": "string" }` |
 | **Output** | `{ "test_files_written": ["path"], "passed": ["test_id"], "failed": [{ "test_id": "string", "reason": "string" }], "coverage": "string", "verdict": "pass|fail" }` |
 | **Owns State** | `test_results` |
-| **Success** | Every acceptance criterion has at least one test. All tests pass. Coverage ≥ 80%. |
+| **Success** | Every acceptance criterion has at least one test. All tests pass. Coverage â‰¥ 80%. |
 
 ---
 
-### Agent 6 — Code_Reviewer
+### Agent 6 â€” Code_Reviewer
 
 | Attribute | Definition |
 |---|---|
@@ -174,11 +173,11 @@ All agents read from and write to a shared state object. No agent may mutate a k
 
 ---
 
-### Agent 7 — Critic_Agent *(Independent Auditor)*
+### Agent 7 â€” Critic_Agent *(Independent Auditor)*
 
 | Attribute | Definition |
 |---|---|
-| **Persona** | Independent Quality Auditor. Not a member of the producing team. Audits the entire session — requirements, design, implementation, tests, and review — for internal consistency, completeness, and correctness. Adversarial by design. |
+| **Persona** | Independent Quality Auditor. Not a member of the producing team. Audits the entire session â€” requirements, design, implementation, tests, and review â€” for internal consistency, completeness, and correctness. Adversarial by design. |
 | **Input** | `{ "session_id": "string", "full_state_snapshot": {} }` |
 | **Output** | `{ "overall_verdict": "pass|fail|conditional_pass", "issues": [{ "severity": "critical|high|medium|low", "source_agent": "string", "description": "string", "affected_requirement": "REQ-n|null", "remediation": "string" }], "unresolved_requirements": ["REQ-n"], "approved_at": "ISO8601|null" }` |
 | **Owns State** | `critic_report` |
@@ -186,13 +185,13 @@ All agents read from and write to a shared state object. No agent may mutate a k
 
 #### Critic Verification Checklist
 
-- [ ] **Requirement Traceability** — Every REQ-n appears in design, implementation, and a test.
-- [ ] **Design-Implementation Parity** — Every file operation in the design was executed.
-- [ ] **Test Coverage Gate** — All acceptance criteria have a corresponding passing test.
-- [ ] **Reviewer Completeness** — No blocker/major finding was left unaddressed.
-- [ ] **Convention Compliance** — Implementation matches conventions from `Codebase_Explorer`.
-- [ ] **State Integrity** — No agent wrote to a state key it does not own.
-- [ ] **No Scope Creep** — No files created/modified beyond the design's `file_operations` list.
+- [ ] **Requirement Traceability** â€” Every REQ-n appears in design, implementation, and a test.
+- [ ] **Design-Implementation Parity** â€” Every file operation in the design was executed.
+- [ ] **Test Coverage Gate** â€” All acceptance criteria have a corresponding passing test.
+- [ ] **Reviewer Completeness** â€” No blocker/major finding was left unaddressed.
+- [ ] **Convention Compliance** â€” Implementation matches conventions from `Codebase_Explorer`.
+- [ ] **State Integrity** â€” No agent wrote to a state key it does not own.
+- [ ] **No Scope Creep** â€” No files created/modified beyond the design's `file_operations` list.
 
 ---
 
@@ -246,7 +245,7 @@ No agent may:
 
 | Agent | Trigger | Blocking Dependency | Owns |
 |---|---|---|---|
-| `Orchestrator_Prime` | User input / DAG mutation | — | `dag`, `final_output` |
+| `Orchestrator_Prime` | User input / DAG mutation | â€” | `dag`, `final_output` |
 | `Requirement_Analyst` | Task start | None | `requirements` |
 | `Codebase_Explorer` | After `Requirement_Analyst` | `requirements` | `codebase_context` |
 | `Solution_Architect` | After `Codebase_Explorer` | `requirements`, `codebase_context` | `design` |
@@ -257,17 +256,17 @@ No agent may:
 
 ---
 
-## 8. Continuous Learning — Keeping SKILL.md Current
+## 8. Continuous Learning â€” Keeping SKILL.md Current
 
 After every session that produces new discoveries, fixes, or lessons, the Orchestrator **must** trigger a final `SKILL_Updater` task before closing.
 
-**Rule:** Any time a bug is fixed, a workaround discovered, an assumption proven wrong, or a new pattern established — update the relevant `SKILL.md` immediately. Do not defer.
+**Rule:** Any time a bug is fixed, a workaround discovered, an assumption proven wrong, or a new pattern established â€” update the relevant `SKILL.md` immediately. Do not defer.
 
 ### What to update
 - Add new patterns, conventions, or constraints discovered during the session
 - Correct wrong assumptions with root cause and fix
 - Remove stale or resolved items
-- Keep sections compact — rewrite or merge stale entries rather than appending indefinitely
+- Keep sections compact â€” rewrite or merge stale entries rather than appending indefinitely
 
 ### When to rewrite vs. append
 - **Append** when adding genuinely new information

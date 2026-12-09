@@ -2,7 +2,6 @@
 name: research-agent
 description: Evidence-first workflow for market scans, opportunity discovery, competitor review, and decision-ready research docs
 license: MIT
-compatibility: opencode
 ---
 
 ## When to use

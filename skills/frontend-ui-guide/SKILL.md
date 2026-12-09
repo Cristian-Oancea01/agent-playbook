@@ -2,7 +2,6 @@
 name: frontend-ui-guide
 description: Frontend implementation guide that prioritizes reuse of existing components, patterns, and design tokens before creating new UI
 license: MIT
-compatibility: opencode
 ---
 
 ## When to use

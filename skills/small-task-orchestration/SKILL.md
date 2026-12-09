@@ -2,7 +2,6 @@
 name: small-task-orchestration
 description: Lightweight orchestration for small tasks, scripts, and straightforward code changes
 license: MIT
-compatibility: opencode
 ---
 
 ## When to use

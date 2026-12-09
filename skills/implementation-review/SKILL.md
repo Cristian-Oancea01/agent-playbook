@@ -2,7 +2,6 @@
 name: implementation-review
 description: Findings-first review workflow for completed implementations, focused on correctness, regressions, and high-signal fixes
 license: MIT
-compatibility: opencode
 ---
 
 ## When to use

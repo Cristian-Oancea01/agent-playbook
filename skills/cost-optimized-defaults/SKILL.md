@@ -2,7 +2,6 @@
 name: cost-optimized-defaults
 description: Convenience skill that applies prompt efficiency and session efficiency together for normal coding sessions
 license: MIT
-compatibility: opencode
 ---
 
 ## When to use

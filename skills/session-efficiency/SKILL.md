@@ -2,7 +2,6 @@
 name: session-efficiency
 description: Session management rules for deciding when to continue context, compact it, start fresh, or avoid spawning extra agents
 license: MIT
-compatibility: opencode
 ---
 
 ## Goal

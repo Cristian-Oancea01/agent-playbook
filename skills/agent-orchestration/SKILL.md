@@ -2,7 +2,6 @@
 name: agent-orchestration
 description: Full DAG orchestration for larger software tasks that need separate design, implementation, verification, and review stages
 license: MIT
-compatibility: opencode
 ---
 
 ## When to use
