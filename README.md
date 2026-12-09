@@ -34,6 +34,7 @@ Each skill is a plain Markdown file at `skills/<name>/SKILL.md` with a small fro
 | `dependency-upgrade` | Changelog-driven, one-at-a-time upgrades with verification |
 | `coverage-increase` | Raise test coverage in low-risk, convention-matching batches |
 | `implementation-review` | Findings-first review of completed code |
+| `spec-conformance-review` | Check each requirement of a request was really delivered, with evidence |
 | `frontend-ui` | Reuse existing components, patterns, and tokens before creating UI |
 | `git-workflow` | Clean commits and PRs, no secrets or private data in history |
 | `safe-file-edits` | Preserve encoding and line endings; verify diffs after scripted edits |

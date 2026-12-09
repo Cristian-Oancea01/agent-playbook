@@ -44,6 +44,7 @@ agent-playbook/
 │   ├── safe-file-edits/
 │   ├── skill-authoring/
 │   ├── small-task-orchestration/
+│   ├── spec-conformance-review/
 │   └── verify-before-done/
 ├── AGENTS.md                        # This file
 ├── LICENSE
@@ -72,6 +73,7 @@ Every skill folder contains `SKILL.md`; only extra files are listed above.
 | `dependency-upgrade` | task | Changelog-driven, incremental upgrades |
 | `coverage-increase` | task | Low-risk test coverage improvements |
 | `implementation-review` | task | Findings-first code review |
+| `spec-conformance-review` | task | Check each requirement of a request was really delivered, with evidence |
 | `frontend-ui` | task | Reuse-first UI work |
 | `git-workflow` | task | Commits, PRs, and keeping secrets out of history |
 | `safe-file-edits` | task | Encoding- and line-ending-safe edits with diff checks |
