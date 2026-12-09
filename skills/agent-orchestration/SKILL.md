@@ -1,6 +1,6 @@
 ---
 name: agent-orchestration
-description: Full DAG orchestration for larger software tasks that need separate design, implementation, verification, and review stages
+description: Use for larger multi-file or risky tasks that need separate design, implementation, verification, and review stages
 license: MIT
 ---
 
@@ -110,4 +110,4 @@ The final delivery should include:
 
 ## Skill maintenance
 
-When a session reveals a durable orchestration lesson, update the relevant skill in a dedicated commit.
+Follow `skill-authoring` when a session reveals a durable lesson worth capturing.

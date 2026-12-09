@@ -1,6 +1,6 @@
 ---
 name: coverage-increase
-description: Structured workflow for raising test coverage with minimal-risk test changes that match existing project conventions
+description: Use when raising automated test coverage; minimal-risk tests in small batches that match existing conventions
 license: MIT
 ---
 

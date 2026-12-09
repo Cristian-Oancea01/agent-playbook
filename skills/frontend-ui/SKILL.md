@@ -1,6 +1,6 @@
 ---
-name: frontend-ui-guide
-description: Frontend implementation guide that prioritizes reuse of existing components, patterns, and design tokens before creating new UI
+name: frontend-ui
+description: Use when building or changing frontend UI; reuse existing components, patterns, and design tokens before creating new ones
 license: MIT
 ---
 

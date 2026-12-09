@@ -1,24 +1,26 @@
 ---
 name: project-bootstrap
-description: On first contact with any project, check for AGENTS.md and create it if missing. Ensures every project has a single-source reference file so future sessions never need to re-explore the codebase.
+description: Use at the start of project work; read the project's AGENTS.md first, and create one when making changes to a project that lacks it
 license: MIT
 ---
 
 ## Rule
 
-At the start of every session involving a project:
+At the start of work in a project:
 
-1. Check if `AGENTS.md` exists at the project root.
-2. **If it exists** — read it and use it as the primary source for structure, conventions, and file locations. Only explore beyond it when the task needs detail it lacks, or when it looks stale.
-3. **If it does not exist** — explore the project, then create `AGENTS.md` before other work. Commit it with message `docs: add AGENTS.md project reference` (push if the project's policy requires it).
+1. Check for `AGENTS.md` at the project root.
+2. **If it exists** — read it and use it as the primary source for structure, conventions, and file locations. Explore beyond it only when the task needs detail it lacks, or when it looks stale; then update it.
+3. **If it does not exist:**
+   - For questions or one-off reads, do not create it; answer directly.
+   - Before making changes, explore the project and create `AGENTS.md`. Commit it as `docs: add AGENTS.md project reference`.
 
 ## What AGENTS.md should contain
 
-Include the sections that apply to the project:
+Include the sections that apply:
 
 - Project overview (one or two lines)
 - Directory structure (annotated tree)
-- Key entry points, modules, screens, or pages with file paths and purpose
+- Key entry points, modules, screens, or pages with paths and purpose
 - Key entities, IDs, or config keys and where they live
 - Integrations and external services, and how they are used
 - Build, test, and run commands
@@ -26,12 +28,12 @@ Include the sections that apply to the project:
 
 ## Format rules
 
-- Use tables for entities and file listings — scannable at a glance.
-- Mark placeholder/template values clearly (e.g. `# replace`).
+- Use tables for entities and file listings.
+- Mark placeholder values clearly (e.g. `# replace`).
 - Document known limitations inline.
-- Never store secrets in `AGENTS.md`.
-- Keep it current: update `AGENTS.md` in the same commit as any structural change.
+- Never store secrets in `AGENTS.md`; keep private values in an untracked local file.
+- Update `AGENTS.md` in the same commit as any structural change.
 
 ## Why
 
-Re-exploring a codebase on every session wastes tokens and time. A well-maintained `AGENTS.md` reduces session startup from many tool calls to a single file read.
+A maintained `AGENTS.md` turns session startup from many exploratory tool calls into one file read.

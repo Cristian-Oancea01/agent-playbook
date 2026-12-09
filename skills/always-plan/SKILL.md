@@ -1,6 +1,6 @@
 ---
 name: always-plan
-description: Mandatory planning rule that requires a short implementation plan before non-trivial work
+description: Use before any non-trivial code, config, or script change; produce a short plan with target files and a verification step
 license: MIT
 ---
 
@@ -45,4 +45,5 @@ Do not turn planning into design speculation. Plan only enough to guide the impl
 ## After planning
 
 - If the task is simple, implement directly after the plan.
-- If the task is complex, use `orchestration-router` to decide whether orchestration is needed.
+- If the task is complex, use `orchestration-router` to decide whether orchestration is needed. Orchestration skills reuse this plan instead of re-planning.
+- Before declaring done, follow `verify-before-done`.

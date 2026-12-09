@@ -1,37 +1,55 @@
 # agent-playbook
 
-Reusable, tool-agnostic AI agent skills for planning, implementation, orchestration, review, and efficient execution.
+Reusable, tool-agnostic skills for AI coding agents: planning, implementation, debugging, orchestration, review, and efficient execution.
 
-## What this repo is for
-
-Each skill lives in `skills/<name>/SKILL.md` and is meant to be loaded into any AI coding agent session as focused behavior.
-
-The repo emphasizes:
-- small correct changes
-- clear orchestration boundaries
-- reviewable workflows
-- lower token and cache usage
+Each skill is a plain Markdown file at `skills/<name>/SKILL.md` with a small front-matter header (`name`, `description`). Any agent that supports skill files, custom instructions, or rules can use them.
 
 ## Skill catalog
 
+### Core workflow
+
 | Skill | Purpose |
 | --- | --- |
-| `agent-orchestration` | Medium orchestration for larger multi-step software work |
-| `always-plan` | Require a short plan before non-trivial implementation |
-| `coding-standards` | Minimal, production-quality coding and testing rules |
-| `cost-optimized-defaults` | Convenience bundle for prompt and session efficiency |
-| `coverage-increase` | Improve automated coverage in low-risk batches |
-| `enterprise-agent-orchestration` | Heavyweight orchestration for enterprise-scale work |
-| `frontend-ui-guide` | Reuse-first frontend implementation guidance |
-| `implementation-review` | Findings-first review workflow |
-| `personal-assistant-lite` | Lightweight web-to-Markdown notes assistant workflow |
-| `orchestration-router` | Decide whether to use no orchestration, small, medium, or enterprise orchestration |
-| `project-bootstrap` | Read `AGENTS.md` first or create it if missing |
-| `prompt-efficiency` | Tighten prompts and context to reduce token and cache usage |
-| `research-agent` | Evidence-first workflow for market and competitor research |
-| `session-efficiency` | Manage continuation, compaction, fresh starts, and agent fanout efficiently |
-| `small-task-orchestration` | Lightweight plan-explore-implement-verify flow |
-| `structured-handoff` | Use structured JSON or graph prompts only for complex coordination |
+| `project-bootstrap` | Read the project's `AGENTS.md` first; create it before changing a project that lacks one |
+| `always-plan` | Short plan with target files and verification before non-trivial work |
+| `coding-standards` | Smallest correct change, existing patterns first, tests for behavior changes |
+| `context-efficiency` | Lean prompts, reading, sessions, and sub-agent handoffs |
+| `verify-before-done` | Concrete evidence before declaring a task complete |
+
+### Orchestration
+
+| Skill | Purpose |
+| --- | --- |
+| `orchestration-router` | Pick none, small, medium, or enterprise orchestration |
+| `small-task-orchestration` | Plan, explore, implement, verify for narrow tasks |
+| `agent-orchestration` | Staged design, implementation, verification, and review for larger tasks |
+| `enterprise-agent-orchestration` | Strict roles, owned shared state, and formal remediation for enterprise-scale work |
+
+### Task-specific
+
+| Skill | Purpose |
+| --- | --- |
+| `debugging` | Reproduce, isolate, fix the root cause, add a regression test |
+| `refactoring` | Behavior-preserving restructuring in small green steps |
+| `dependency-upgrade` | Changelog-driven, one-at-a-time upgrades with verification |
+| `coverage-increase` | Raise test coverage in low-risk, convention-matching batches |
+| `implementation-review` | Findings-first review of completed code |
+| `frontend-ui` | Reuse existing components, patterns, and tokens before creating UI |
+| `git-workflow` | Clean commits and PRs, no secrets or private data in history |
+| `safe-file-edits` | Preserve encoding and line endings; verify diffs after scripted edits |
+
+### Research and assistant
+
+| Skill | Purpose |
+| --- | --- |
+| `market-research` | Evidence-first market, opportunity, and competitor research |
+| `personal-assistant` | Web lookup, extraction, and clean Markdown notes |
+
+### Maintenance
+
+| Skill | Purpose |
+| --- | --- |
+| `skill-authoring` | How to write and maintain skills in this playbook |
 
 ## Recommended default stack
 
@@ -40,85 +58,48 @@ For most coding sessions, load:
 - `always-plan`
 - `orchestration-router`
 - `coding-standards`
+- `context-efficiency`
+- `verify-before-done`
 
-Add these when efficiency matters:
-- `cost-optimized-defaults`
-- `prompt-efficiency`
-- `session-efficiency`
-
-Add this when the task has complex handoffs or many constraints:
-- `structured-handoff`
-
-If you prefer one skill instead of two, load `cost-optimized-defaults`.
-
-## Efficiency workflow
-
-Use this sequence when you want better prompt and session efficiency:
-
-1. Load `prompt-efficiency` to shorten prompts, reduce repeated context, and keep tool requests narrow.
-2. Load `session-efficiency` to decide whether to continue, compact, restart, or avoid extra agents.
-3. Use `orchestration-router` before any orchestration skill.
-4. Prefer `small-task-orchestration` for narrow tasks instead of heavier multi-agent flows.
-
-Or use `cost-optimized-defaults` to apply steps 1 and 2 together.
-
-Use `structured-handoff` only when explicit JSON or graph structure will make a complex handoff clearer.
+Load task-specific skills when the task matches their description.
 
 ## Repository structure
 
 ```text
 agent-playbook/
+├── .github/workflows/validate.yml   # CI: runs the skill validator
+├── scripts/validate_skills.py       # Front matter, naming, encoding, and inventory checks
+├── skills/<name>/SKILL.md           # One folder per skill
 ├── AGENTS.md
-├── README.md
-└── skills/
-    ├── agent-orchestration/
-    ├── always-plan/
-    ├── coding-standards/
-    ├── cost-optimized-defaults/
-    ├── coverage-increase/
-    ├── enterprise-agent-orchestration/
-    ├── frontend-ui-guide/
-    ├── implementation-review/
-    ├── personal-assistant-lite/
-    ├── orchestration-router/
-    ├── project-bootstrap/
-    ├── prompt-efficiency/
-    ├── research-agent/
-    ├── session-efficiency/
-    ├── small-task-orchestration/
-    └── structured-handoff/
+├── LICENSE
+└── README.md
 ```
 
 ## Install
-
-Clone the repo and point your agent at `skills/*/SKILL.md`. Each skill is plain Markdown with a small front-matter header (`name`, `description`), so it works with any agent that supports skill files, custom instructions, or rules.
 
 ```bash
 git clone https://github.com/Cristian-Oancea01/agent-playbook.git
 ```
 
+Point your agent's skills or rules directory at `agent-playbook/skills` (a symlink or junction keeps it updated with `git pull`), or paste a `SKILL.md` into a session.
+
 ## Usage
 
-Load a skill through your agent's skill or rules mechanism, or paste its `SKILL.md` into the session.
-
-Reference them from `AGENTS.md`:
+Reference skills from a project's `AGENTS.md`:
 
 ```md
 - `project-bootstrap` — read `AGENTS.md` first
 - `always-plan` — make a short plan before non-trivial work
 - `orchestration-router` — choose no orchestration, small, medium, or enterprise
-- `coding-standards` — keep code changes minimal and verified
-- `cost-optimized-defaults` — load prompt and session efficiency together
-- `personal-assistant-lite` — execute web-to-Markdown assistant workflows
-- `prompt-efficiency` — reduce token and cache usage through tighter prompts
-- `session-efficiency` — keep useful context and drop stale context cheaply
-- `structured-handoff` — use structured prompts only when plain language is not enough
+- `coding-standards` — keep code changes minimal and tested
+- `context-efficiency` — keep context lean
+- `verify-before-done` — prove it works before saying done
 ```
 
 ## Maintenance
 
-- Keep skills short and high signal
-- Edit an existing skill when the new rule is inseparable from its purpose
-- Add a new skill when the workflow has a distinct trigger or objective
-- Update `AGENTS.md` and this `README.md` whenever the skill inventory changes
-- Use dedicated commits for skill changes
+Follow `skill-authoring`. Before committing, run:
+
+```bash
+python scripts/validate_skills.py
+```

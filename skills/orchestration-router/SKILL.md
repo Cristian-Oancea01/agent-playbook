@@ -1,6 +1,6 @@
 ---
 name: orchestration-router
-description: Mandatory routing skill that decides whether to use no orchestration, small, medium, or enterprise orchestration
+description: Use before any orchestration skill; picks none, small, medium, or enterprise orchestration for the task
 license: MIT
 ---
 
@@ -43,21 +43,19 @@ Choose `enterprise-agent-orchestration` when:
 
 ## Output format
 
-Return:
+State the decision in one line, e.g. `Orchestration: none — single-file config tweak`.
+
+Use this JSON form only when the decision feeds another agent or a structured handoff:
 
 ```json
 {
   "mode": "none | small-task-orchestration | agent-orchestration | enterprise-agent-orchestration",
-  "reason": "short justification",
-  "signals": ["signal 1", "signal 2"]
+  "reason": "short justification"
 }
 ```
 
-## Mandatory follow-through
+## Follow-through
 
-- If `mode` is `none`, proceed without orchestration.
-- If `mode` is `small-task-orchestration`, load that skill and follow it.
-- If `mode` is `agent-orchestration`, load that skill and follow it.
-- If `mode` is `enterprise-agent-orchestration`, load that skill and follow it.
-
-Do not load multiple orchestration skills for the same task.
+- If `mode` is `none`, proceed directly; the `always-plan` plan is enough.
+- Otherwise load the selected skill and follow it.
+- Do not load multiple orchestration skills for the same task. Downgrade or upgrade only if the task changes materially.

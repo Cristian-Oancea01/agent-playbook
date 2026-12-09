@@ -1,6 +1,6 @@
 ---
 name: small-task-orchestration
-description: Lightweight orchestration for small tasks, scripts, and straightforward code changes
+description: Use for small scripts, narrow fixes, and one- or two-file changes; plan, explore minimally, implement, verify
 license: MIT
 ---
 
@@ -29,9 +29,8 @@ flowchart TD
 ## Stages
 
 ### 1. Plan
-- restate the task briefly
-- name likely files or surfaces
-- name the verification step
+- reuse the `always-plan` plan if one exists; do not plan twice
+- otherwise: restate the task, name likely files, name the verification step
 
 ### 2. Explore Minimal Context
 - read only the files needed to implement safely

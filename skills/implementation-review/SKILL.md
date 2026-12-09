@@ -1,6 +1,6 @@
 ---
 name: implementation-review
-description: Findings-first review workflow for completed implementations, focused on correctness, regressions, and high-signal fixes
+description: Use when reviewing completed code; findings-first review focused on correctness, regressions, and high-signal fixes
 license: MIT
 ---
 
