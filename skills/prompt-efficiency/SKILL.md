@@ -25,12 +25,10 @@ Reduce token usage without reducing correctness.
 - Summarize intermediate conclusions instead of replaying long reasoning chains
 - Do not resend large logs or full files when a small excerpt is enough
 
-## Session efficiency
+## Execution
 
-- Keep related follow-up work in the same session when context reuse helps
-- Start a new session when the topic changes substantially or stale context is becoming noise
-- Avoid unnecessary model switches because they reduce cache reuse
 - Prefer one direct edit and verification loop over repeated speculative cycles
+- For continue/compact/restart decisions, follow `session-efficiency`
 
 ## Tool and subagent prompts
 

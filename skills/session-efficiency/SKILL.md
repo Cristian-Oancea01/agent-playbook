@@ -13,7 +13,6 @@ Preserve useful context and avoid paying for stale or duplicated context.
 
 - Continue the current session when the follow-up work is closely related and prior context is still useful
 - Start a new session when the task changes topic substantially or old context is becoming noise
-- Prefer continuing an existing cheap-model session over opening a new premium session for nearby follow-up work
 
 ## Compaction
 
@@ -33,13 +32,6 @@ Preserve useful context and avoid paying for stale or duplicated context.
 - Prefer one direct edit and verification loop for small and medium tasks
 - Reuse the same agent session for related follow-up work when possible
 - If a spawned agent needs context, pass only the minimum needed for that branch
-
-## Model interaction
-
-- Avoid unnecessary model changes unless there is a clear reason
-- In default OpenCode setups, treat model choice as manual or config-driven
-- If the user or environment can switch models, prefer stronger models only for the parts that need them
-- If the current environment cannot switch models directly, tell the user what to change and why
 
 ## Rule of thumb
 

@@ -10,24 +10,28 @@ compatibility: opencode
 At the start of every session involving a project:
 
 1. Check if `AGENTS.md` exists at the project root.
-2. **If it exists** — read it. Do not explore the codebase. Use it as the sole source of truth for structure, entities, conventions, and file locations.
-3. **If it does not exist** — explore the project thoroughly, then create `AGENTS.md` before doing any other work. Commit and push it immediately with message `docs: add AGENTS.md project reference`.
+2. **If it exists** — read it and use it as the primary source for structure, conventions, and file locations. Only explore beyond it when the task needs detail it lacks, or when it looks stale.
+3. **If it does not exist** — explore the project, then create `AGENTS.md` before other work. Commit it with message `docs: add AGENTS.md project reference` (push if the project's policy requires it).
 
-## What AGENTS.md must contain
+## What AGENTS.md should contain
 
+Include the sections that apply to the project:
+
+- Project overview (one or two lines)
 - Directory structure (annotated tree)
-- All views / screens / pages with file paths and purpose
-- All key entities, IDs, device names, and their locations/rooms
-- All integrations and the method used
-- All automations with scope (room vs house-wide)
-- Conventions: naming, placeholder IDs, secrets policy, known limitations
+- Key entry points, modules, screens, or pages with file paths and purpose
+- Key entities, IDs, or config keys and where they live
+- Integrations and external services, and how they are used
+- Build, test, and run commands
+- Conventions: naming, placeholders, secrets policy, known limitations
 
 ## Format rules
 
 - Use tables for entities and file listings — scannable at a glance.
 - Mark placeholder/template values clearly (e.g. `# replace`).
-- Document known limitations inline (e.g. "sound beep not supported by integration X").
-- Keep it current: update AGENTS.md in the same commit as any structural change.
+- Document known limitations inline.
+- Never store secrets in `AGENTS.md`.
+- Keep it current: update `AGENTS.md` in the same commit as any structural change.
 
 ## Why
 
