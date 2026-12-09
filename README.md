@@ -1,4 +1,4 @@
-# ai-skills
+# agent-playbook
 
 Reusable, tool-agnostic AI agent skills for planning, implementation, orchestration, review, and efficient execution.
 
@@ -67,26 +67,26 @@ Use `structured-handoff` only when explicit JSON or graph structure will make a 
 ## Repository structure
 
 ```text
-ai-skills/
-â”œâ”€â”€ AGENTS.md
-â”œâ”€â”€ README.md
-â””â”€â”€ skills/
-    â”œâ”€â”€ agent-orchestration/
-    â”œâ”€â”€ always-plan/
-    â”œâ”€â”€ coding-standards/
-    â”œâ”€â”€ cost-optimized-defaults/
-    â”œâ”€â”€ coverage-increase/
-    â”œâ”€â”€ enterprise-agent-orchestration/
-    â”œâ”€â”€ frontend-ui-guide/
-    â”œâ”€â”€ implementation-review/
-    â”œâ”€â”€ personal-assistant-lite/
-    â”œâ”€â”€ orchestration-router/
-    â”œâ”€â”€ project-bootstrap/
-    â”œâ”€â”€ prompt-efficiency/
-    â”œâ”€â”€ research-agent/
-    â”œâ”€â”€ session-efficiency/
-    â”œâ”€â”€ small-task-orchestration/
-    â””â”€â”€ structured-handoff/
+agent-playbook/
+Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ AGENTS.md
+Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ README.md
+Ã¢â€â€Ã¢â€â‚¬Ã¢â€â‚¬ skills/
+    Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ agent-orchestration/
+    Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ always-plan/
+    Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ coding-standards/
+    Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ cost-optimized-defaults/
+    Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ coverage-increase/
+    Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ enterprise-agent-orchestration/
+    Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ frontend-ui-guide/
+    Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ implementation-review/
+    Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ personal-assistant-lite/
+    Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ orchestration-router/
+    Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ project-bootstrap/
+    Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ prompt-efficiency/
+    Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ research-agent/
+    Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ session-efficiency/
+    Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ small-task-orchestration/
+    Ã¢â€â€Ã¢â€â‚¬Ã¢â€â‚¬ structured-handoff/
 ```
 
 ## Install
@@ -94,7 +94,7 @@ ai-skills/
 Clone the repo and point your agent at `skills/*/SKILL.md`. Each skill is plain Markdown with a small front-matter header (`name`, `description`), so it works with any agent that supports skill files, custom instructions, or rules.
 
 ```bash
-git clone https://github.com/Cristian-Oancea01/ai-skills.git
+git clone https://github.com/Cristian-Oancea01/agent-playbook.git
 ```
 
 ## Usage
@@ -104,15 +104,15 @@ Load a skill through your agent's skill or rules mechanism, or paste its `SKILL.
 Reference them from `AGENTS.md`:
 
 ```md
-- `project-bootstrap` â€” read `AGENTS.md` first
-- `always-plan` â€” make a short plan before non-trivial work
-- `orchestration-router` â€” choose no orchestration, small, medium, or enterprise
-- `coding-standards` â€” keep code changes minimal and verified
-- `cost-optimized-defaults` â€” load prompt and session efficiency together
-- `personal-assistant-lite` â€” execute web-to-Markdown assistant workflows
-- `prompt-efficiency` â€” reduce token and cache usage through tighter prompts
-- `session-efficiency` â€” keep useful context and drop stale context cheaply
-- `structured-handoff` â€” use structured prompts only when plain language is not enough
+- `project-bootstrap` Ã¢â‚¬â€ read `AGENTS.md` first
+- `always-plan` Ã¢â‚¬â€ make a short plan before non-trivial work
+- `orchestration-router` Ã¢â‚¬â€ choose no orchestration, small, medium, or enterprise
+- `coding-standards` Ã¢â‚¬â€ keep code changes minimal and verified
+- `cost-optimized-defaults` Ã¢â‚¬â€ load prompt and session efficiency together
+- `personal-assistant-lite` Ã¢â‚¬â€ execute web-to-Markdown assistant workflows
+- `prompt-efficiency` Ã¢â‚¬â€ reduce token and cache usage through tighter prompts
+- `session-efficiency` Ã¢â‚¬â€ keep useful context and drop stale context cheaply
+- `structured-handoff` Ã¢â‚¬â€ use structured prompts only when plain language is not enough
 ```
 
 ## Maintenance

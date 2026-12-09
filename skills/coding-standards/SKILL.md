@@ -74,7 +74,7 @@ function sum(a, b) {
 
 ## Commit hygiene â€” sensitive data
 - Never commit personal names (people, rooms, devices), non-English labels, or real credentials/entity IDs.
-- Use generic English placeholders in all committed files; store real values in a private file outside the repo (e.g. `AGENTS.local.md` on the NAS, or a local secrets file).
+- Use generic English placeholders in all committed files; store real values in a private file outside the repo (e.g. an untracked `AGENTS.local.md` or a local secrets file).
 - Before every commit: scan changed files for personal names, non-English text, passwords, IPs, and real entity IDs specific to the user's environment.
 
 ## Commit policy
