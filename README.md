@@ -68,25 +68,25 @@ Use `structured-handoff` only when explicit JSON or graph structure will make a 
 
 ```text
 agent-playbook/
-Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ AGENTS.md
-Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ README.md
-Ã¢â€â€Ã¢â€â‚¬Ã¢â€â‚¬ skills/
-    Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ agent-orchestration/
-    Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ always-plan/
-    Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ coding-standards/
-    Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ cost-optimized-defaults/
-    Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ coverage-increase/
-    Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ enterprise-agent-orchestration/
-    Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ frontend-ui-guide/
-    Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ implementation-review/
-    Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ personal-assistant-lite/
-    Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ orchestration-router/
-    Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ project-bootstrap/
-    Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ prompt-efficiency/
-    Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ research-agent/
-    Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ session-efficiency/
-    Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ small-task-orchestration/
-    Ã¢â€â€Ã¢â€â‚¬Ã¢â€â‚¬ structured-handoff/
+├── AGENTS.md
+├── README.md
+└── skills/
+    ├── agent-orchestration/
+    ├── always-plan/
+    ├── coding-standards/
+    ├── cost-optimized-defaults/
+    ├── coverage-increase/
+    ├── enterprise-agent-orchestration/
+    ├── frontend-ui-guide/
+    ├── implementation-review/
+    ├── personal-assistant-lite/
+    ├── orchestration-router/
+    ├── project-bootstrap/
+    ├── prompt-efficiency/
+    ├── research-agent/
+    ├── session-efficiency/
+    ├── small-task-orchestration/
+    └── structured-handoff/
 ```
 
 ## Install
@@ -104,15 +104,15 @@ Load a skill through your agent's skill or rules mechanism, or paste its `SKILL.
 Reference them from `AGENTS.md`:
 
 ```md
-- `project-bootstrap` Ã¢â‚¬â€ read `AGENTS.md` first
-- `always-plan` Ã¢â‚¬â€ make a short plan before non-trivial work
-- `orchestration-router` Ã¢â‚¬â€ choose no orchestration, small, medium, or enterprise
-- `coding-standards` Ã¢â‚¬â€ keep code changes minimal and verified
-- `cost-optimized-defaults` Ã¢â‚¬â€ load prompt and session efficiency together
-- `personal-assistant-lite` Ã¢â‚¬â€ execute web-to-Markdown assistant workflows
-- `prompt-efficiency` Ã¢â‚¬â€ reduce token and cache usage through tighter prompts
-- `session-efficiency` Ã¢â‚¬â€ keep useful context and drop stale context cheaply
-- `structured-handoff` Ã¢â‚¬â€ use structured prompts only when plain language is not enough
+- `project-bootstrap` — read `AGENTS.md` first
+- `always-plan` — make a short plan before non-trivial work
+- `orchestration-router` — choose no orchestration, small, medium, or enterprise
+- `coding-standards` — keep code changes minimal and verified
+- `cost-optimized-defaults` — load prompt and session efficiency together
+- `personal-assistant-lite` — execute web-to-Markdown assistant workflows
+- `prompt-efficiency` — reduce token and cache usage through tighter prompts
+- `session-efficiency` — keep useful context and drop stale context cheaply
+- `structured-handoff` — use structured prompts only when plain language is not enough
 ```
 
 ## Maintenance

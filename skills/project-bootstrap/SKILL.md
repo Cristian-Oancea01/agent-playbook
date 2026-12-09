@@ -9,8 +9,8 @@ license: MIT
 At the start of every session involving a project:
 
 1. Check if `AGENTS.md` exists at the project root.
-2. **If it exists** â€” read it and use it as the primary source for structure, conventions, and file locations. Only explore beyond it when the task needs detail it lacks, or when it looks stale.
-3. **If it does not exist** â€” explore the project, then create `AGENTS.md` before other work. Commit it with message `docs: add AGENTS.md project reference` (push if the project's policy requires it).
+2. **If it exists** — read it and use it as the primary source for structure, conventions, and file locations. Only explore beyond it when the task needs detail it lacks, or when it looks stale.
+3. **If it does not exist** — explore the project, then create `AGENTS.md` before other work. Commit it with message `docs: add AGENTS.md project reference` (push if the project's policy requires it).
 
 ## What AGENTS.md should contain
 
@@ -26,7 +26,7 @@ Include the sections that apply to the project:
 
 ## Format rules
 
-- Use tables for entities and file listings â€” scannable at a glance.
+- Use tables for entities and file listings — scannable at a glance.
 - Mark placeholder/template values clearly (e.g. `# replace`).
 - Document known limitations inline.
 - Never store secrets in `AGENTS.md`.
